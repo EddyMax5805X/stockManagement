@@ -1,0 +1,96 @@
+
+@import url('../../patterns/css/theme.css');
+/* Importação da fonte já incluída no listPattern.css, mantenha assim para consistência */
+
+main {
+    padding: 40px 35px;
+    max-width: 90vw;
+    margin-right: 3vw;
+    margin-left: calc(5vw + 3vw);
+    overflow-y: auto;
+}
+
+.overview-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 2vw;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    margin-top: 2vh;
+    flex: 1 1 25vw;
+    max-width: 320px;
+    padding: 25px 20px;
+    text-align: center;
+    user-select: none;
+    cursor: default;
+}
+
+.card p {
+    color: var(--primary-700);
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.card p span {
+    color: var(--primary);
+    display: block;
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+/* Seção Atividades Recentes */
+
+.recent-activities {
+    border-radius: 14px;
+    padding: 25px 20px;
+    max-width: 630px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.recent-activities h3 {
+    font-weight: 800;
+    color: #3a78ff;
+    margin-bottom: 15px;
+    user-select: none;
+}
+
+.recent-activities ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    font-weight: 600;
+    color: #444;
+    line-height: 1.5;
+}
+
+.recent-activities ul li {
+    padding: 6px 0;
+}
+
+/* Responsividade Básica */
+
+@media (max-width: 900px) {
+    main {
+        max-width: 95vw;
+        margin-left: 1rem;
+        margin-right: 1rem;
+        padding: 25px 20px;
+        border-radius: 10px;
+    }
+
+    .overview-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 100%;
+    }
+
+    .recent-activities {
+        max-width: 100%;
+    }
+}
