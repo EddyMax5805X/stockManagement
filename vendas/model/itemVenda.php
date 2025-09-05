@@ -33,5 +33,13 @@
         public function setPrecoUnitario($precoUnitario) { $this->precoUnitario = $precoUnitario; }
         public function setDescontoItem($descontoItem) { $this->descontoItem = $descontoItem; }
         public function setSubtotalItem($subtotalItem) { $this->subtotalItem = $subtotalItem; }
+
+        public function calcSubtotal($qtd, $precoUnitario, $descontoItem) {
+            return ($qtd * $precoUnitario) - $descontoItem;
+        }
+
+        public function calcDesconto($precoUnitario, $qtd, $descontoPercentual) {
+            return ($precoUnitario * $qtd) * ($descontoPercentual / 100);
+        }
     }
 ?>
