@@ -32,6 +32,25 @@
             </div>
             <p id="pLink">Não tem uma conta? <a href="signupForm.php" id="link">Crie uma!</a></p>
         </form>
+        <!-- Formulário OTP inicialmente oculto -->
+        <div id="otpContainer" style="display:none;">
+            <form id="otpForm" method="post">
+                <legend>Autenticação em 2 fatores</legend>
+
+                <div class="input-group">
+                    <label class="floatingLabel" for="otpCode" id="labOTP">Código OTP</label>
+                    <input type="text" name="otpCode" id="otpCode" placeholder="Digite o código de 6 dígitos" maxlength="6" required pattern="\d{6}">
+                </div>
+
+                <span id="msgErroOTP"></span>
+
+                <div class="buttons-group">
+                    <input type="reset" value="Limpar" class="buttons clean">
+                    <input type="submit" value="Verificar" class="buttons submit">
+                </div>
+                <p id="pLinkOTP">Não recebeu o código? <a href="#" id="resendOTP">Reenviar código</a></p>
+            </form>
+        </div>
     </main>
     <script src="../../../resources/jquery-3.7.1.min.js"></script>
     <script src='\EdnilsonP_EPI_Project\resources\jquery.validate.min.js'></script>

@@ -177,6 +177,39 @@ input.error {
         color: #2659d6;
     }
 }
+
+#otpContainer {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#otpContainer legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+#otpContainer .input-group {
+    margin-bottom: 15px;
+}
+
+#otpContainer .buttons-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+#msgErroOTP {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
 @keyframes spin {
     0% { transform: rotate(0deg);}
     100% { transform: rotate(360deg);}

@@ -75,7 +75,70 @@ $(document).ready(function() {
         
         event.preventDefault();
     });
+
+    
+
+    // Inicialmente o OTP está oculto, só mostramos após login inicial OK
+    // No seu código AJAX de login, quando receber sucesso para mostrar OTP, chame showOTPForm()
+
+    // Exemplo de uso (adaptar no AJAX de login):
+    /*
+    if (response.requireOTP) {
+        showOTPForm();
+    }
+    */
+
+    // Validação simples do OTP form
+    $("#otpForm").on("submit", function(event) {
+        event.preventDefault();
+
+        let otpCode = $("#otpCode").val().trim();
+        if (!/^\d{6}$/.test(otpCode)) {
+            errorMSG($("#msgErroOTP"), "Por favor, insira um código válido de 6 dígitos.");
+            return;
+        }
+
+        // Aqui você pode fazer AJAX para validar o OTP no backend
+        // Exemplo:
+        /*
+        $.post("controller/controllerUsers.php", { action: "verifyOTP", code: otpCode }, function(response) {
+            if (response.valid) {
+                window.location.href = "../../../home/dashboard.php";
+            } else {
+                errorMSG($("#msgErroOTP"), "Código OTP inválido ou expirado.");
+            }
+        }, "json");
+        */
+    });
+
+    // Reenvio do código OTP
+    $("#resendOTP").on("click", function(event) {
+        event.preventDefault();
+        // Aqui você pode fazer AJAX para reenviar o código OTP
+        // Exemplo:
+        /*
+        $.post("controller/controllerUsers.php", { action: "resendOTP" }, function(response) {
+            if (response.sent) {
+                Notify.showSuccess("Código OTP reenviado para seu email.");
+            } else {
+                Notify.showError("Erro ao reenviar o código OTP.");
+            }
+        }, "json");
+        */
+    });
 });
+
+function showOTPForm() {
+        $("form").hide(); // Esconde o formulário de login
+        $("#otpContainer").fadeIn(400); // Mostra o formulário OTP com fade
+        normalMSG($("#msgErroOTP")); // Mensagem padrão no campo OTP
+    }
+
+    // Função para esconder o formulário OTP e mostrar o login (caso necessário)
+    function showLoginForm() {
+        $("#otpContainer").hide();
+        $("form").show();
+    }
 
 function normalMSG(campo) {
     campo.text("Preencha os campos para prosseguir!");
